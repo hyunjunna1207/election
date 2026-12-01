@@ -42,11 +42,12 @@ a{color:inherit}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.thread path{animation:none;stroke-dashoffset:0}.thread .dot{animation:none;opacity:1}}
 .vote{padding-top:4px;padding-bottom:26px}
-.date{display:inline-flex;align-items:baseline;gap:8px;background:#fff;color:var(--dk);border-radius:12px;padding:8px 16px 9px}
-.date b{font-size:24px;font-weight:800;letter-spacing:-.02em}
-.date span{font-size:16px;font-weight:700;color:var(--g)}
-.who{margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:15px;color:#BFC3BF}
-.who b{color:#fff;font-weight:700;font-size:17px}
+.vote{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1px solid #2E312E;padding-top:18px!important}
+.date{display:flex;flex-direction:column;line-height:1.1}
+.date span{font-size:14px;font-weight:700;color:var(--gl);margin-bottom:6px}
+.date b{font-size:clamp(28px,8vw,36px);font-weight:800;letter-spacing:-.03em;color:#fff}
+.who{display:grid;grid-template-columns:auto auto;gap:3px 10px;font-size:13.5px;color:#9EA29E;text-align:right;align-items:baseline}
+.who b{color:#fff;font-weight:700;font-size:16px;text-align:left}
 
 /* ---------- sticky tabs ---------- */
 .tabs{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -56,6 +57,7 @@ a{color:inherit}
 .tabs a:focus-visible{outline:2px solid var(--g);outline-offset:-4px;border-radius:6px}
 
 /* ---------- summary ---------- */
+.hello{padding-top:34px;padding-bottom:34px;border-bottom:8px solid var(--soft)}
 .sum{padding-top:34px;padding-bottom:6px}
 h2{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin:0}
 .lead{color:var(--sub);margin:6px 0 0;font-size:15px}
@@ -143,11 +145,6 @@ summary:focus-visible{outline:2px solid var(--g);outline-offset:-2px;border-radi
 .close .d span{color:var(--gl)}
 .close .who2{margin-top:4px;color:#BFC3BF;font-size:15px}
 .close .who2 b{color:#fff}
-.share{margin-top:28px;width:100%;border:0;border-radius:14px;background:var(--g);color:#fff;font:800 17px/1 inherit;padding:18px;min-height:56px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.share:active{filter:brightness(.92)}
-.share:focus-visible{outline:3px solid var(--gl);outline-offset:3px}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:14px;font-weight:700;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20}
-.toast.show{opacity:1;transform:translate(-50%,0)}
 @media (max-width:360px){.wrap{padding:0 18px}.vid{margin-left:-18px;margin-right:-18px}.tabs a{font-size:13px}.bg{grid-template-columns:repeat(3,52px)}.bg div{height:52px}.ans{padding-left:16px}}
 </style>
 </head>
@@ -168,30 +165,63 @@ summary:focus-visible{outline:2px solid var(--g);outline-offset:-2px;border-radi
   <g class="dot d2"><circle cx="782" cy="100" r="16" fill="#5E7F58" stroke="#5E7F58" stroke-width="6"/><text x="782" y="154" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="Pretendard,sans-serif">본과</text></g>
  </svg>
  <div class="wrap vote">
-  <div class="date"><b>12월 2일</b><span>투표</span></div>
+  <div class="date"><span>투표일</span><b>12월 2일</b></div>
   <div class="who"><span>회장 후보</span><b>나현준</b><span>부회장 후보</span><b>배찬준</b></div>
  </div>
 </header>
 
 <nav class="tabs" aria-label="바로가기"><div class="wrap">
- <a href="#p1">커넥션</a><a href="#p2">사무용품</a><a href="#p3">매칭·MT</a><a href="#qa">Q&amp;A</a>
+ <a href="#match">매칭·MT</a><a href="#connect">커넥션</a><a href="#rental">사무용품</a><a href="#qa">Q&amp;A</a>
 </div></nav>
 
 <main>
+ <section class="hello wrap">
+  <h2>먼저, 인사드립니다</h2>
+  <p class="lead">회장 후보 나현준 · 부회장 후보 배찬준</p>
+  <div class="vid"><video controls playsinline preload="metadata" poster="video/intro.jpg" src="video/intro.mp4"></video></div>
+ </section>
  <section class="sum wrap">
   <h2>잇다의 공약 세 가지</h2>
   <p class="lead">눌러서 공약별 소개 영상과 자세한 내용을 볼 수 있어요.</p>
   <div class="cards">
-   <a class="card" href="#p1"><span class="n">01</span><span class="t">예과부터 본과까지, 짝선·짝후 밥약<small>예과–본과 커넥션 강화</small></span><span class="ar">›</span></a>
-   <a class="card" href="#p2"><span class="n">02</span><span class="t">휴게실 사무용품 대여<small>학생 편의·복지사업</small></span><span class="ar">›</span></a>
-   <a class="card" href="#p3"><span class="n">03</span><span class="t">짝선배 매칭은 수강신청 전에 · 예과 1·2학년 총 MT<small>예과 내 행사 다양화</small></span><span class="ar">›</span></a>
+   <a class="card" href="#match"><span class="n">01</span><span class="t">짝선배 매칭은 수강신청 전에 · 예과 1·2학년 총 MT<small>예과 내 행사 다양화</small></span><span class="ar">›</span></a>
+   <a class="card" href="#connect"><span class="n">02</span><span class="t">예과부터 본과까지, 짝선·짝후 밥약<small>예과–본과 커넥션 강화</small></span><span class="ar">›</span></a>
+   <a class="card" href="#rental"><span class="n">03</span><span class="t">휴게실 사무용품 대여<small>학생 편의·복지사업</small></span><span class="ar">›</span></a>
   </div>
  </section>
 
- <section class="pl wrap" id="p1">
-  <div class="kick"><b>01</b>예과–본과 커넥션 강화</div>
+ <section class="pl wrap" id="match">
+  <div class="kick"><b>01</b>예과 내 행사 다양화</div>
+  <h3>짝선배 매칭은<br>수강신청 전에</h3>
+  <div class="vid"><video controls playsinline preload="metadata" poster="video/p3.jpg" src="video/p3.mp4"></video></div>
+  <div class="now"><p class="lab">지금은</p>
+   <p>개강 후 예과대면식과 짝선·짝후 매칭을 한 번에 진행합니다.</p>
+   <p>신입생은 너무 많은 선배를 한꺼번에 만나 혼란스럽고,</p>
+   <p><mark>개강 전에 하는 수강신청 때는 도움받을 선배가 없습니다.</mark></p></div>
+  <div class="steps tl"><div><i></i><small>2월 말<br>꿈설계 학기</small><strong>짝선·짝후 매칭</strong></div><div><i></i><small>개강 전<br>&nbsp;</small><strong>짝선배와 수강신청</strong></div><div><i></i><small>3월 초<br>개강 후</small><strong>예과대면식</strong></div></div>
+  <div class="plan"><p class="lab">이렇게 바꾸겠습니다</p><ul>
+   <li>짝선·짝후 매칭은 <b>2월 말 꿈설계 학기</b>에 먼저 진행합니다.</li>
+   <li><mark>수강신청 전에 짝선배와 연결되어 시간표 짜는 법이나 수강신청 방법을 물어볼 수 있게</mark> 하겠습니다.</li>
+   <li>예과대면식은 <b>3월 초 개강 후</b>에 따로 진행합니다. 행사를 늘리는 게 아니라 순서를 나누는 것입니다.</li>
+   <li>자세한 일정은 본과 학생회 분들과 협의하여 확정하도록 하겠습니다.</li>
+  </ul></div>
+  <div class="sub2">
+   <div class="kick"><b>01</b>예과 내 행사 다양화</div>
+   <h3>예과 1·2학년 총 MT</h3>
+   <div class="venn" aria-hidden="true"><div>1학년</div><div>2학년</div></div>
+   <div class="plan"><p class="lab">이렇게 추진하겠습니다</p><ul>
+    <li>예과 1·2학년이 함께하는 MT로, 참석은 자유입니다.</li>
+    <li>사전 수요조사로 많은 분이 올 수 있는 일정을 정하겠습니다.</li>
+    <li>일정과 비용은 미리 공지하겠습니다.</li>
+   </ul></div>
+  </div>
+  <p class="end">첫 만남은 덜 혼란스럽게,<br><span>예과는 하나로 뭉치게.</span></p>
+ </section>
+
+<section class="pl wrap" id="connect">
+  <div class="kick"><b>02</b>예과–본과 커넥션 강화</div>
   <h3>예과부터 본과까지,<br>짝선·짝후 밥약</h3>
-  <div class="vid" data-video="video/p1.mp4"><div class="ph"><i></i><span>공약 소개 영상 준비 중이에요</span></div></div>
+  <div class="vid"><video controls playsinline preload="metadata" poster="video/p1.jpg" src="video/p1.mp4"></video></div>
   <div class="now"><p class="lab">지금은</p>
    <p>한의대는 졸업생 대부분이 같은 길을 걷기에 선후배 관계가 특히 중요합니다.</p>
    <p>하지만 후배는 먼저 연락하기 부담스럽고, 선배는 후배가 불편해할까 망설입니다.</p>
@@ -207,13 +237,12 @@ summary:focus-visible{outline:2px solid var(--g);outline-offset:-2px;border-radi
    <div class="bg" aria-label="빙고판 예시"><div class="on">밥약</div><div>카페 가기</div><div>도서관<br>스터디</div><div>같이 산책</div><div class="on">잇다</div><div>인생네컷</div><div>수강신청<br>상담</div><div>동아리<br>소개</div><div class="on">시험 응원</div></div>
    <p>짝선·짝후 라인이 함께 칸을 채우고 인증하면 혜택을 드리는 방식이에요.</p></div>
   <p class="end">선배에게 연락할 이유,<br><span>학생회가 만들겠습니다.</span></p>
-  <a class="next" href="#p2"><span>다음 공약 <b>02 휴게실 사무용품 대여</b></span><span>›</span></a>
  </section>
 
- <section class="pl wrap" id="p2">
-  <div class="kick"><b>02</b>학생 편의·복지사업</div>
+<section class="pl wrap" id="rental">
+  <div class="kick"><b>03</b>학생 편의·복지사업</div>
   <h3>휴게실 사무용품 대여</h3>
-  <div class="vid" data-video="video/p2.mp4"><div class="ph"><i></i><span>공약 소개 영상 준비 중이에요</span></div></div>
+  <div class="vid"><video controls playsinline preload="metadata" poster="video/p2.jpg" src="video/p2.mp4"></video></div>
   <div class="now"><p class="lab">지금은</p>
    <p>과제나 시험, 행사 준비 중에 가위·풀·컴퓨터용 사인펜 같은 물품이 갑자기 필요한 순간이 있습니다.</p>
    <p><mark>하지만 가까이에서 바로 빌릴 곳이 마땅치 않습니다.</mark></p></div>
@@ -223,55 +252,26 @@ summary:focus-visible{outline:2px solid var(--g);outline-offset:-2px;border-radi
    <li>필요한 물품은 요청해 주시면 계속 보완하겠습니다.</li>
   </ul></div>
   <p class="end">작지만 자주 필요한 것부터,<br><span>학교생활의 불편을 덜겠습니다.</span></p>
-  <a class="next" href="#p3"><span>다음 공약 <b>03 매칭 · 총 MT</b></span><span>›</span></a>
- </section>
-
- <section class="pl wrap" id="p3">
-  <div class="kick"><b>03</b>예과 내 행사 다양화</div>
-  <h3>짝선배 매칭은<br>수강신청 전에</h3>
-  <div class="vid" data-video="video/p3.mp4"><div class="ph"><i></i><span>공약 소개 영상 준비 중이에요</span></div></div>
-  <div class="now"><p class="lab">지금은</p>
-   <p>개강 후 예과대면식과 짝선·짝후 매칭을 한 번에 진행합니다.</p>
-   <p>신입생은 너무 많은 선배를 한꺼번에 만나 혼란스럽고,</p>
-   <p><mark>개강 전에 하는 수강신청 때는 도움받을 선배가 없습니다.</mark></p></div>
-  <div class="steps tl"><div><i></i><small>2월 말<br>꿈설계 학기</small><strong>짝선·짝후 매칭</strong></div><div><i></i><small>개강 전<br>&nbsp;</small><strong>짝선배와 수강신청</strong></div><div><i></i><small>3월 초<br>개강 후</small><strong>예과대면식</strong></div></div>
-  <div class="plan"><p class="lab">이렇게 바꾸겠습니다</p><ul>
-   <li>짝선·짝후 매칭은 <b>2월 말 꿈설계 학기</b>에 먼저 진행합니다.</li>
-   <li><mark>수강신청 전에 짝선배와 연결되어 시간표 짜는 법이나 수강신청 방법을 물어볼 수 있게</mark> 하겠습니다.</li>
-   <li>예과대면식은 <b>3월 초 개강 후</b>에 따로 진행합니다. 행사를 늘리는 게 아니라 순서를 나누는 것입니다.</li>
-   <li>자세한 일정은 본과 학생회 분들과 협의하여 확정하도록 하겠습니다.</li>
-  </ul></div>
-  <div class="sub2">
-   <div class="kick"><b>03</b>예과 내 행사 다양화</div>
-   <h3>예과 1·2학년 총 MT</h3>
-   <div class="venn" aria-hidden="true"><div>1학년</div><div>2학년</div></div>
-   <div class="plan"><p class="lab">이렇게 추진하겠습니다</p><ul>
-    <li>예과 1·2학년이 함께하는 MT로, 참석은 자유입니다.</li>
-    <li>사전 수요조사로 많은 분이 올 수 있는 일정을 정하겠습니다.</li>
-    <li>일정과 비용은 미리 공지하겠습니다.</li>
-   </ul></div>
-  </div>
-  <p class="end">첫 만남은 덜 혼란스럽게,<br><span>예과는 하나로 뭉치게.</span></p>
   <a class="next" href="#qa"><span>궁금한 점은 <b>Q&amp;A</b>에서</span><span>›</span></a>
  </section>
 
  <section class="qa" id="qa"><div class="wrap">
   <div class="qa-head"><div><h2>Q&amp;A</h2><p class="lead">질문을 누르면 답이 펼쳐져요.</p></div><button class="btn-s" id="openAll" type="button">모두 펼치기</button></div>
 
-  <p class="qg">01 예과–본과 커넥션 강화</p>
-  <details><summary><span class="q">Q1</span><span class="t">누가 참여할 수 있나요?</span></summary><div class="ans"><mark>예1–예2는 물론 예2–본1, 예2–본2 등 짝선·짝후 라인이라면 누구나</mark> 참여할 수 있습니다. 라인 전체가 모이지 않아도 같은 라인에서 두 명 이상 함께하면 참여로 인정합니다.</div></details>
-  <details><summary><span class="q">Q2</span><span class="t">어떻게 참여하나요?</span></summary><div class="ans"><ol><li>짝선·짝후 라인끼리 밥약이나 정해진 활동을 합니다.</li><li>함께한 모습을 사진으로 남깁니다.</li><li>사진과 라인 이름·참여자 이름을 학생회 이메일이나 카카오톡으로 보내면 인증 완료!</li><li>학기마다 한 번, 인증한 라인을 대상으로 추첨합니다.</li></ol></div></details>
-  <details><summary><span class="q">Q3</span><span class="t">어떤 혜택이 있나요?</span></summary><div class="ans">기본적으로는 추첨을 통해 기프티콘 등의 경품을 드릴 생각입니다. 빙고판 미션, 밥약 지원금 지급 등 추가적인 진행 방식에 대해서는 <mark>설문을 통해 학우분들의 의견을 받아 추진하겠습니다.</mark></div></details>
-  <details><summary><span class="q">Q4</span><span class="t">꼭 참여해야 하나요? 사진은 공개되나요?</span></summary><div class="ans">참여는 자유입니다. <mark>인증 사진은 학생회만 확인하고 외부에 공개하지 않습니다.</mark> 얼굴이 부담스럽다면 음식 사진이나 영수증처럼 함께했다는 것만 보여도 인정합니다.</div></details>
+  <p class="qg">01 예과 내 행사 다양화</p>
+  <details><summary><span class="q">Q1</span><span class="t">짝선·짝후 매칭은 언제 하나요?</span></summary><div class="ans">2월 말 꿈설계 학기에 먼저 진행합니다. <mark>수강신청 전에 짝선배와 연결되어 시간표 짜는 법이나 수강신청 방법을 물어볼 수 있게</mark> 하겠습니다. 자세한 일정은 본과 학생회 분들과 협의하여 확정하도록 하겠습니다.</div></details>
+  <details><summary><span class="q">Q2</span><span class="t">그럼 예과대면식은 없어지나요?</span></summary><div class="ans">아닙니다. 예과대면식은 3월 초 개강 후에 따로 진행합니다. 행사를 늘리는 게 아니라 순서를 나눠, 신입생이 덜 혼란스럽게 선배들을 만날 수 있게 합니다.</div></details>
+  <details><summary><span class="q">Q3</span><span class="t">예과 총 MT는 참석이 필수인가요?</span></summary><div class="ans">예과 1·2학년이 함께하는 MT로, 참석은 자유입니다. 사전 수요조사로 많은 분이 올 수 있는 일정을 정하고, 일정과 비용은 미리 공지하겠습니다.</div></details>
 
-  <p class="qg">02 학생 편의·복지사업</p>
-  <details><summary><span class="q">Q5</span><span class="t">어떤 물품을, 어디서 빌릴 수 있나요?</span></summary><div class="ans">가위·풀·컴퓨터용 사인펜 등 학교생활에 자주 필요한 사무용품을 빌려드립니다. 대여함은 휴게실에 두고, 간단한 기록으로 대여와 반납을 관리합니다. 필요한 물품은 요청해 주시면 계속 보완하겠습니다.</div></details>
-  <details><summary><span class="q">Q6</span><span class="t">물품 분실은 어떻게 관리하나요?</span></summary><div class="ans">처음부터 <mark>각인된 물품으로 구비해</mark>, 다른 물건과 섞이거나 잃어버리는 일을 줄이겠습니다.</div></details>
+  <p class="qg">02 예과–본과 커넥션 강화</p>
+  <details><summary><span class="q">Q4</span><span class="t">누가 참여할 수 있나요?</span></summary><div class="ans"><mark>예1–예2는 물론 예2–본1, 예2–본2 등 짝선·짝후 라인이라면 누구나</mark> 참여할 수 있습니다. 라인 전체가 모이지 않아도 같은 라인에서 두 명 이상 함께하면 참여로 인정합니다.</div></details>
+  <details><summary><span class="q">Q5</span><span class="t">어떻게 참여하나요?</span></summary><div class="ans"><ol><li>짝선·짝후 라인끼리 밥약이나 정해진 활동을 합니다.</li><li>함께한 모습을 사진으로 남깁니다.</li><li>사진과 라인 이름·참여자 이름을 학생회 이메일이나 카카오톡으로 보내면 인증 완료!</li><li>학기마다 한 번, 인증한 라인을 대상으로 추첨합니다.</li></ol></div></details>
+  <details><summary><span class="q">Q6</span><span class="t">어떤 혜택이 있나요?</span></summary><div class="ans">기본적으로는 추첨을 통해 기프티콘 등의 경품을 드릴 생각입니다. 빙고판 미션, 밥약 지원금 지급 등 추가적인 진행 방식에 대해서는 <mark>설문을 통해 학우분들의 의견을 받아 추진하겠습니다.</mark></div></details>
+  <details><summary><span class="q">Q7</span><span class="t">꼭 참여해야 하나요? 사진은 공개되나요?</span></summary><div class="ans">참여는 자유입니다. <mark>인증 사진은 학생회만 확인하고 외부에 공개하지 않습니다.</mark> 얼굴이 부담스럽다면 음식 사진이나 영수증처럼 함께했다는 것만 보여도 인정합니다.</div></details>
 
-  <p class="qg">03 예과 내 행사 다양화</p>
-  <details><summary><span class="q">Q7</span><span class="t">짝선·짝후 매칭은 언제 하나요?</span></summary><div class="ans">2월 말 꿈설계 학기에 먼저 진행합니다. <mark>수강신청 전에 짝선배와 연결되어 시간표 짜는 법이나 수강신청 방법을 물어볼 수 있게</mark> 하겠습니다. 자세한 일정은 본과 학생회 분들과 협의하여 확정하도록 하겠습니다.</div></details>
-  <details><summary><span class="q">Q8</span><span class="t">그럼 예과대면식은 없어지나요?</span></summary><div class="ans">아닙니다. 예과대면식은 3월 초 개강 후에 따로 진행합니다. 행사를 늘리는 게 아니라 순서를 나눠, 신입생이 덜 혼란스럽게 선배들을 만날 수 있게 합니다.</div></details>
-  <details><summary><span class="q">Q9</span><span class="t">예과 총 MT는 참석이 필수인가요?</span></summary><div class="ans">예과 1·2학년이 함께하는 MT로, 참석은 자유입니다. 사전 수요조사로 많은 분이 올 수 있는 일정을 정하고, 일정과 비용은 미리 공지하겠습니다.</div></details>
+  <p class="qg">03 학생 편의·복지사업</p>
+  <details><summary><span class="q">Q8</span><span class="t">어떤 물품을, 어디서 빌릴 수 있나요?</span></summary><div class="ans">가위·풀·컴퓨터용 사인펜 등 학교생활에 자주 필요한 사무용품을 빌려드립니다. 대여함은 휴게실에 두고, 간단한 기록으로 대여와 반납을 관리합니다. 필요한 물품은 요청해 주시면 계속 보완하겠습니다.</div></details>
+  <details><summary><span class="q">Q9</span><span class="t">물품 분실은 어떻게 관리하나요?</span></summary><div class="ans">처음부터 <mark>각인된 물품으로 구비해</mark>, 다른 물건과 섞이거나 잃어버리는 일을 줄이겠습니다.</div></details>
 
   <p class="qg">공약 이행</p>
   <details><summary><span class="q">Q10</span><span class="t">공약이 잘 지켜지는지 어떻게 알 수 있나요?</span></summary><div class="ans"><mark>학기마다 두 번, 중간고사와 기말고사 즈음에 공약별 진행 상황을 정리해 각 학년 소통방에 공유하겠습니다.</mark> 계획대로 되지 않은 공약은 그 이유도 함께 말씀드리겠습니다.</div></details>
@@ -283,28 +283,11 @@ summary:focus-visible{outline:2px solid var(--g);outline-offset:-2px;border-radi
   <h2>여러분의 소중한 한 표로<br><span>이어 주세요</span></h2>
   <div class="d"><span>12월 2일</span> 투표 · 기호 2번 잇다</div>
   <div class="who2">회장 후보 <b>나현준</b> · 부회장 후보 <b>배찬준</b></div>
-  <button class="share" id="share" type="button">공약 링크 공유하기</button>
  </div>
 </footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
-  // videos: turn a placeholder into a player once its file exists beside the page
-  for (const box of document.querySelectorAll('.vid[data-video]')) {
-    const src = box.dataset.video;
-    fetch(src, { method: 'HEAD' }).then(r => {
-      if (!r.ok) return;
-      const v = document.createElement('video');
-      v.src = src; v.controls = true; v.playsInline = true; v.preload = 'metadata';
-      v.setAttribute('playsinline', '');
-      v.addEventListener('loadedmetadata', () => {
-        if (v.videoWidth && v.videoHeight) box.style.aspectRatio = v.videoWidth + ' / ' + v.videoHeight;
-      });
-      box.replaceChildren(v);
-    }).catch(() => {});
-  }
-
   // tabs: highlight the section on screen
   const tabs = [...document.querySelectorAll('.tabs a')];
   const secs = tabs.map(a => document.querySelector(a.getAttribute('href')));
@@ -324,18 +307,6 @@ summary:focus-visible{outline:2px solid var(--g);outline-offset:-2px;border-radi
     btn.textContent = open ? '모두 접기' : '모두 펼치기';
   });
 
-  // share: native share sheet where available, otherwise copy the link
-  const toast = document.getElementById('toast');
-  const say = t => { toast.textContent = t; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200); };
-  document.getElementById('share').addEventListener('click', async () => {
-    const url = location.href.split('#')[0];
-    const data = { title: '기호 2번 잇다 · 공약', text: '예과와 본과를, 선배와 후배를 잇겠습니다. 12월 2일 투표', url };
-    try {
-      if (navigator.share) { await navigator.share(data); return; }
-    } catch (e) { if (e && e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(url); say('링크를 복사했어요'); }
-    catch (e) { say(url); }
-  });
 }
 </script>
 </body>
