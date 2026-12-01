@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기호 2번 잇다 · 공약</title>
+<style>
+/* VOICE  : 예과 선거운동본부의 공약 안내지. 담백하고 또렷하게, 학우에게 말 걸듯이.
+   IDEA   : 포스터·카드뉴스·피켓과 같은 '잇다' — 예과와 본과를 잇는 한 가닥 선.
+   PICTURE: 첫 화면을 가로지르는 곡선이 그려지며 '예과'와 '본과' 두 점을 잇는다.
+   COLOUR+TYPE: 먹색 #161817 · 흰색 · 쑥색 #5E7F58/#8FAE87, Pretendard.
+   LAYOUT : 휴대폰 한 줄 스크롤. 첫 화면 → 공약 3개(영상 + 지금은/이렇게) → Q&A → 투표 부탁. */
+@font-face{font-family:"Pretendard";font-weight:400;font-display:swap;src:url(fonts/Pretendard-Regular.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:600;font-display:swap;src:url(fonts/Pretendard-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:700;font-display:swap;src:url(fonts/Pretendard-Bold.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:800;font-display:swap;src:url(fonts/Pretendard-ExtraBold.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#141614;--dk:#161817;--sub:#5B5F5B;--mute:#8A8E8A;--line:#DCDFDB;--soft:#F2F3F1;--g:#5E7F58;--gl:#8FAE87;--tint:#E3EBE0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,20px)}
+
+/* hero */
+.hero{background:var(--dk);color:#fff;padding:28px 0 0;overflow:hidden}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:600;color:var(--mute)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:26px}
+.name{font-size:clamp(76px,22vw,148px);font-weight:800;letter-spacing:-.04em;line-height:.95;margin:0}
+.kiho{display:flex;align-items:baseline;gap:6px;margin-top:clamp(6px,1.6vw,14px);white-space:nowrap}
+.kiho span{font-size:clamp(15px,3.6vw,22px);font-weight:700}
+.kiho b{font-size:clamp(38px,10vw,68px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.slogan{font-size:clamp(19px,4.6vw,26px);font-weight:600;line-height:1.45;margin:22px 0 0}
+.slogan em{font-style:normal;color:var(--gl);font-weight:800}
+.thread{display:block;width:100%;height:auto;margin-top:18px}
+.thread path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s .3s ease-out forwards}
+.thread .dot{opacity:0;animation:fade .5s ease-out forwards}
+.thread .d1{animation-delay:.7s}.thread .d2{animation-delay:2.1s}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.thread path{animation:none;stroke-dashoffset:0}.thread .dot{animation:none;opacity:1}}
+.vote{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 18px;padding:18px 0 26px;border-top:1px solid #2E312E;margin-top:6px}
+.vote .d{font-size:22px;font-weight:800}
+.vote .d span{color:var(--gl)}
+.vote .who{font-size:14px;color:#BFC3BF}
+.vote .who b{color:#fff;font-weight:700}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-size:14px;font-weight:700;color:var(--sub);padding:9px 14px;border-radius:999px;min-height:40px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--soft);color:var(--ink);outline:none}
+
+/* pledges */
+.intro{padding:44px 0 8px}
+.intro h2{font-size:clamp(26px,6vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:0}
+.intro p{color:var(--sub);margin:10px 0 0}
+.pl{padding:40px 0 48px;border-bottom:1px solid var(--line)}
+.kick{font-size:14px;font-weight:700;color:var(--g);display:flex;gap:8px;align-items:center}
+.kick b{font-size:16px;font-weight:800}
+.pl h3{font-size:clamp(26px,6.4vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.22;margin:8px 0 0;text-wrap:balance}
+.vid{margin:22px 0 0;border-radius:18px;overflow:hidden;background:var(--dk);position:relative;aspect-ratio:16/9;max-height:78vh}
+.vid video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.vid .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#C9CDC9;text-align:center;padding:16px}
+.vid .ph i{width:54px;height:54px;border-radius:50%;border:2px solid var(--gl);display:block;position:relative}
+.vid .ph i::after{content:"";position:absolute;left:21px;top:16px;border-left:16px solid var(--gl);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.vid .ph span{font-size:15px;font-weight:600}
+.blk{margin-top:26px}
+.lab{font-size:13px;font-weight:800;color:var(--mute);margin:0 0 8px}
+.now p{margin:0 0 4px;color:#2B2E2B}
+mark{background:var(--tint);color:var(--ink);font-weight:700;padding:0 3px;border-radius:3px}
+.plan{background:var(--soft);border-radius:18px;padding:22px 22px 18px}
+.plan ul{list-style:none;margin:0;padding:0}
+.plan li{position:relative;padding-left:22px;margin:0 0 12px;color:#2B2E2B}
+.plan li::before{content:"";position:absolute;left:3px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--g)}
+.plan li b{color:var(--ink)}
+.end{margin:24px 0 0;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+.end span{color:var(--g)}
+/* flow / timeline */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px;position:relative}
+.flow::before{content:"";position:absolute;left:16.6%;right:16.6%;top:21px;height:3px;background:var(--g)}
+.flow.tl::before{background:linear-gradient(90deg,var(--g) 50%,var(--line) 50%)}
+.flow div{text-align:center;position:relative}
+.flow i{display:block;width:44px;height:44px;border-radius:50%;background:var(--g);margin:0 auto;border:4px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.flow.tl div:nth-child(2) i{background:#fff;border:5px solid var(--g);box-shadow:none}
+.flow.tl div:nth-child(3) i{background:var(--ink)}
+.flow small{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-top:10px}
+.flow strong{display:block;font-size:16px;font-weight:800;line-height:1.35;margin-top:2px}
+/* bingo */
+.bingo{display:flex;gap:18px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.bt{font-size:14px;font-weight:800;color:var(--g);width:100%;margin-bottom:-6px}
+.bg{display:grid;grid-template-columns:repeat(3,64px);gap:5px;flex:none}
+.bg div{height:64px;border-radius:8px;background:var(--soft);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;line-height:1.25;color:#2B2E2B}
+.bg .on{background:var(--g);color:#fff}
+.bingo p{flex:1 1 180px;margin:0;color:var(--sub);font-size:15px}
+.sub2{margin-top:44px;padding-top:34px;border-top:1px dashed var(--line)}
+/* venn */
+.venn{display:flex;justify-content:center;margin-top:26px}
+.venn div{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff}
+.venn div:first-child{background:var(--ink);justify-content:flex-start;padding-left:34px}
+.venn div:last-child{background:var(--g);opacity:.93;margin-left:-46px;justify-content:flex-end;padding-right:34px}
+
+/* Q&A */
+.qa{padding:48px 0 52px}
+.qa h2{font-size:clamp(26px,6vw,34px);font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.qa .hint{color:var(--sub);margin:0 0 20px}
+.qg{font-size:14px;font-weight:800;color:var(--g);margin:26px 0 4px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:16px 4px;font-size:17px;font-weight:700;line-height:1.45;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .q{color:var(--g);font-weight:800;flex:none;width:34px}
+summary .t{flex:1}
+summary::after{content:"+";flex:none;font-size:22px;font-weight:400;color:var(--mute);line-height:1.1}
+details[open] summary::after{content:"–"}
+summary:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:6px}
+.ans{padding:0 4px 18px 48px;color:#2B2E2B}
+.ans ol{margin:0;padding-left:20px}
+.ans li{margin-bottom:4px}
+
+/* closing */
+.close{background:var(--dk);color:#fff;padding:54px 0 60px;text-align:left}
+.close h2{font-size:clamp(28px,7vw,42px);font-weight:800;letter-spacing:-.025em;line-height:1.25;margin:0}
+.close h2 span{color:var(--gl)}
+.close .d{margin-top:28px;font-size:26px;font-weight:800}
+.close .who{margin-top:6px;color:#BFC3BF;font-size:15px}
+.close .who b{color:#fff}
+@media (max-width:420px){.flow strong{font-size:14px}.ans{padding-left:4px}.venn div{width:128px;height:128px;font-size:17px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap">
+  <div class="meta"><span>제35대 한의과대학 예과 회장·부회장 선거</span></div>
+  <div class="top">
+   <h1 class="name">잇다</h1>
+   <div class="kiho"><span>기호</span><b>2번</b></div>
+  </div>
+  <p class="slogan">예과와 본과를, 선배와 후배를 <em>잇겠습니다</em></p>
+ </div>
+ <svg class="thread" viewBox="0 0 1000 150" aria-label="예과와 본과를 잇는 선" role="img">
+  <path d="M -20 108 C 300 8, 650 172, 1020 50" fill="none" stroke="#5E7F58" stroke-width="5" stroke-linecap="round"/>
+  <g class="dot d1"><circle cx="213" cy="66" r="13" fill="#161817" stroke="#5E7F58" stroke-width="5"/><text x="213" y="112" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="Pretendard,sans-serif">예과</text></g>
+  <g class="dot d2"><circle cx="782" cy="96" r="13" fill="#5E7F58" stroke="#5E7F58" stroke-width="5"/><text x="782" y="142" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="Pretendard,sans-serif">본과</text></g>
+ </svg>
+ <div class="wrap">
+  <div class="vote"><div class="d"><span>12월 2일</span> 투표</div><div class="who">회장 후보 <b>나현준</b> · 부회장 후보 <b>배찬준</b></div></div>
+ </div>
+</header>
+
+<nav aria-label="바로가기"><div class="wrap">
+ <a href="#p1">01 커넥션</a><a href="#p2">02 사무용품 대여</a><a href="#p3">03 매칭 · 총 MT</a><a href="#qa">Q&amp;A</a>
+</div></nav>
+
+<main class="wrap">
+ <section class="intro">
+  <h2>잇다의 공약 세 가지</h2>
+  <p>공약마다 짧은 소개 영상과 함께 정리했어요.</p>
+ </section>
+
+ <section class="pl" id="p1">
+  <div class="kick"><b>01</b>예과–본과 커넥션 강화</div>
+  <h3>예과부터 본과까지, 짝선·짝후 밥약</h3>
+  <div class="vid" data-video="video/p1.mp4"><div class="ph"><i></i><span>공약 소개 영상 준비 중이에요</span></div></div>
+  <div class="blk now"><p class="lab">지금은</p>
+   <p>한의대는 졸업생 대부분이 같은 길을 걷기에 선후배 관계가 특히 중요합니다.</p>
+   <p>하지만 후배는 먼저 연락하기 부담스럽고, 선배는 후배가 불편해할까 망설입니다.</p>
+   <p><mark>서로 마음은 있지만 첫걸음을 뗄 계기가 없습니다.</mark></p></div>
+  <div class="blk plan"><p class="lab">이렇게 바꾸겠습니다</p><ul>
+   <li><mark>예1–예2는 물론 예2–본1, 예2–본2 등 짝선·짝후 라인이라면 누구나</mark> 함께 밥약이나 정해진 활동을 하고, 인증 사진을 이메일이나 카카오톡으로 보내면 참여가 완료됩니다.</li>
+   <li>라인 전체가 모이지 않아도 같은 라인에서 <b>두 명 이상</b> 함께하면 참여로 인정합니다.</li>
+   <li>기본적으로는 학기마다 한 번, 인증한 라인을 대상으로 추첨해 <b>기프티콘 등 경품</b>을 드립니다.</li>
+   <li>빙고판 미션, 밥약 지원금 지급 등 추가 방식은 <mark>설문을 통해 학우분들의 의견을 받아 추진하겠습니다.</mark></li>
+  </ul></div>
+  <div class="flow"><div><i></i><small>STEP 1</small><strong>밥약 · 활동</strong></div><div><i></i><small>STEP 2</small><strong>사진 인증</strong></div><div><i></i><small>STEP 3</small><strong>추첨 · 경품</strong></div></div>
+  <div class="bingo"><p class="bt">빙고판 미션 예시</p>
+   <div class="bg"><div class="on">밥약</div><div>카페 가기</div><div>도서관<br>스터디</div><div>같이 산책</div><div class="on">잇다</div><div>인생네컷</div><div>수강신청<br>상담</div><div>동아리<br>소개</div><div class="on">시험 응원</div></div>
+   <p>짝선·짝후 라인이 함께 칸을 채우고 인증하면 혜택을 드리는 방식이에요.</p></div>
+  <p class="end">선배에게 연락할 이유,<br><span>학생회가 만들겠습니다.</span></p>
+ </section>
+
+ <section class="pl" id="p2">
+  <div class="kick"><b>02</b>학생 편의·복지사업</div>
+  <h3>휴게실 사무용품 대여</h3>
+  <div class="vid" data-video="video/p2.mp4"><div class="ph"><i></i><span>공약 소개 영상 준비 중이에요</span></div></div>
+  <div class="blk now"><p class="lab">지금은</p>
+   <p>과제나 시험, 행사 준비 중에 가위·풀·컴퓨터용 사인펜 같은 물품이 갑자기 필요한 순간이 있습니다.</p>
+   <p><mark>하지만 가까이에서 바로 빌릴 곳이 마땅치 않습니다.</mark></p></div>
+  <div class="blk plan"><p class="lab">이렇게 바꾸겠습니다</p><ul>
+   <li>가위·풀·컴퓨터용 사인펜 등 자주 쓰는 사무용품을 <b>휴게실 대여함</b>에 두겠습니다.</li>
+   <li>간단한 기록으로 대여와 반납을 관리하고, <mark>각인된 물품으로 구비해</mark> 다른 물건과 섞이거나 잃어버리는 일을 줄이겠습니다.</li>
+   <li>필요한 물품은 요청해 주시면 계속 보완하겠습니다.</li>
+  </ul></div>
+  <p class="end">작지만 자주 필요한 것부터,<br><span>학교생활의 불편을 덜겠습니다.</span></p>
+ </section>
+
+ <section class="pl" id="p3">
+  <div class="kick"><b>03</b>예과 내 행사 다양화</div>
+  <h3>짝선배 매칭은 수강신청 전에</h3>
+  <div class="vid" data-video="video/p3.mp4"><div class="ph"><i></i><span>공약 소개 영상 준비 중이에요</span></div></div>
+  <div class="blk now"><p class="lab">지금은</p>
+   <p>개강 후 예과대면식과 짝선·짝후 매칭을 한 번에 진행합니다.</p>
+   <p>신입생은 너무 많은 선배를 한꺼번에 만나 혼란스럽고,</p>
+   <p><mark>개강 전에 하는 수강신청 때는 도움받을 선배가 없습니다.</mark></p></div>
+  <div class="flow tl"><div><i></i><small>2월 말 · 꿈설계 학기</small><strong>짝선·짝후 매칭</strong></div><div><i></i><small>개강 전</small><strong>짝선배와 수강신청</strong></div><div><i></i><small>3월 초 · 개강 후</small><strong>예과대면식</strong></div></div>
+  <div class="blk plan"><p class="lab">이렇게 바꾸겠습니다</p><ul>
+   <li>짝선·짝후 매칭은 <b>2월 말 꿈설계 학기</b>에 먼저 진행합니다.</li>
+   <li><mark>수강신청 전에 짝선배와 연결되어 시간표 짜는 법이나 수강신청 방법을 물어볼 수 있게</mark> 하겠습니다.</li>
+   <li>예과대면식은 <b>3월 초 개강 후</b>에 따로 진행합니다. 행사를 늘리는 게 아니라 순서를 나누는 것입니다.</li>
+   <li>자세한 일정은 본과 학생회 분들과 협의하여 확정하도록 하겠습니다.</li>
+  </ul></div>
+
+  <div class="sub2">
+   <h3>예과 1·2학년 총 MT</h3>
+   <div class="venn" aria-hidden="true"><div>1학년</div><div>2학년</div></div>
+   <div class="blk plan"><p class="lab">이렇게 추진하겠습니다</p><ul>
+    <li>예과 1·2학년이 함께하는 MT로, 참석은 자유입니다.</li>
+    <li>사전 수요조사로 많은 분이 올 수 있는 일정을 정하겠습니다.</li>
+    <li>일정과 비용은 미리 공지하겠습니다.</li>
+   </ul></div>
+  </div>
+  <p class="end">첫 만남은 덜 혼란스럽게,<br><span>예과는 하나로 뭉치게.</span></p>
+ </section>
+
+ <section class="qa" id="qa">
+  <h2>Q&amp;A</h2>
+  <p class="hint">질문을 누르면 답이 펼쳐져요.</p>
+
+  <p class="qg">01 예과–본과 커넥션 강화</p>
+  <details><summary><span class="q">Q1</span><span class="t">누가 참여할 수 있나요?</span></summary><div class="ans"><mark>예1–예2는 물론 예2–본1, 예2–본2 등 짝선·짝후 라인이라면 누구나</mark> 참여할 수 있습니다. 라인 전체가 모이지 않아도 같은 라인에서 두 명 이상 함께하면 참여로 인정합니다.</div></details>
+  <details><summary><span class="q">Q2</span><span class="t">어떻게 참여하나요?</span></summary><div class="ans"><ol><li>짝선·짝후 라인끼리 밥약이나 정해진 활동을 합니다.</li><li>함께한 모습을 사진으로 남깁니다.</li><li>사진과 라인 이름·참여자 이름을 학생회 이메일이나 카카오톡으로 보내면 인증 완료!</li><li>학기마다 한 번, 인증한 라인을 대상으로 추첨합니다.</li></ol></div></details>
+  <details><summary><span class="q">Q3</span><span class="t">어떤 혜택이 있나요?</span></summary><div class="ans">기본적으로는 추첨을 통해 기프티콘 등의 경품을 드릴 생각입니다. 빙고판 미션, 밥약 지원금 지급 등 추가적인 진행 방식에 대해서는 <mark>설문을 통해 학우분들의 의견을 받아 추진하겠습니다.</mark></div></details>
+  <details><summary><span class="q">Q4</span><span class="t">꼭 참여해야 하나요? 사진은 공개되나요?</span></summary><div class="ans">참여는 자유입니다. <mark>인증 사진은 학생회만 확인하고 외부에 공개하지 않습니다.</mark> 얼굴이 부담스럽다면 음식 사진이나 영수증처럼 함께했다는 것만 보여도 인정합니다.</div></details>
+
+  <p class="qg">02 학생 편의·복지사업</p>
+  <details><summary><span class="q">Q5</span><span class="t">어떤 물품을, 어디서 빌릴 수 있나요?</span></summary><div class="ans">가위·풀·컴퓨터용 사인펜 등 학교생활에 자주 필요한 사무용품을 빌려드립니다. 대여함은 휴게실에 두고, 간단한 기록으로 대여와 반납을 관리합니다. 필요한 물품은 요청해 주시면 계속 보완하겠습니다.</div></details>
+  <details><summary><span class="q">Q6</span><span class="t">물품 분실은 어떻게 관리하나요?</span></summary><div class="ans">처음부터 <mark>각인된 물품으로 구비해</mark>, 다른 물건과 섞이거나 잃어버리는 일을 줄이겠습니다.</div></details>
+
+  <p class="qg">03 예과 내 행사 다양화</p>
+  <details><summary><span class="q">Q7</span><span class="t">짝선·짝후 매칭은 언제 하나요?</span></summary><div class="ans">2월 말 꿈설계 학기에 먼저 진행합니다. <mark>수강신청 전에 짝선배와 연결되어 시간표 짜는 법이나 수강신청 방법을 물어볼 수 있게</mark> 하겠습니다. 자세한 일정은 본과 학생회 분들과 협의하여 확정하도록 하겠습니다.</div></details>
+  <details><summary><span class="q">Q8</span><span class="t">그럼 예과대면식은 없어지나요?</span></summary><div class="ans">아닙니다. 예과대면식은 3월 초 개강 후에 따로 진행합니다. 행사를 늘리는 게 아니라 순서를 나눠, 신입생이 덜 혼란스럽게 선배들을 만날 수 있게 합니다.</div></details>
+  <details><summary><span class="q">Q9</span><span class="t">예과 총 MT는 참석이 필수인가요?</span></summary><div class="ans">예과 1·2학년이 함께하는 MT로, 참석은 자유입니다. 사전 수요조사로 많은 분이 올 수 있는 일정을 정하고, 일정과 비용은 미리 공지하겠습니다.</div></details>
+
+  <p class="qg">공약 이행</p>
+  <details><summary><span class="q">Q10</span><span class="t">공약이 잘 지켜지는지 어떻게 알 수 있나요?</span></summary><div class="ans"><mark>학기마다 두 번, 중간고사와 기말고사 즈음에 공약별 진행 상황을 정리해 각 학년 소통방에 공유하겠습니다.</mark> 계획대로 되지 않은 공약은 그 이유도 함께 말씀드리겠습니다.</div></details>
+ </section>
+</main>
+
+<footer class="close">
+ <div class="wrap">
+  <h2>여러분의 소중한 한 표로<br><span>이어 주세요</span></h2>
+  <div class="d">12월 2일 투표 · 기호 2번 잇다</div>
+  <div class="who">회장 후보 <b>나현준</b> · 부회장 후보 <b>배찬준</b></div>
+ </div>
+</footer>
+
+<script>
+{
+  // Turn a placeholder into a player once its video file is published beside the page.
+  for (const box of document.querySelectorAll('.vid[data-video]')) {
+    const src = box.dataset.video;
+    fetch(src, { method: 'HEAD' }).then(r => {
+      if (!r.ok) return;
+      const v = document.createElement('video');
+      v.src = src; v.controls = true; v.playsInline = true; v.preload = 'metadata';
+      v.addEventListener('loadedmetadata', () => {
+        if (v.videoWidth && v.videoHeight) box.style.aspectRatio = v.videoWidth + ' / ' + v.videoHeight;
+      });
+      box.replaceChildren(v);
+    }).catch(() => {});
+  }
+}
+</script>
+</body>
+</html>
